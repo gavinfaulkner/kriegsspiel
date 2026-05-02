@@ -1,0 +1,183 @@
+Release notes for the major and minor releases:
+
+v0.1: Initial release
+
+Initial release of the kriegsspiel program. As of right now, it only works for land battles. Naval and air games may be added later. (Naval support would be added in v2.0).
+
+v1.0: Full release for land battles
+
+Changes in v1.0:
+- Framework and functions fully fleshed out for land battles.
+- Game functions fully implemented: move(), attack(), defend(), fire(), build(), hide(), reveal(), search(), spy(), all taking arguments (unit, unitType)
+- Meta-functions fully implemented: getCommand(command, unit, unitType), manual(argument), and score()
+- Pseudo-functions implemented within warPhase loop: turn(), quit(), help(), and details()
+- Fully portable for various battle scenarios, using different gamefiles
+- Framework for naval battle game functions added, though not implemented: torpedo(), sortie(), missile(), and dropcharge()
+
+To do in next release:
+- Clear any remaining v0.1 artifacts (v1.1)
+- Update scenariotemplate.py (v1.2.14)
+- Add support for naval battles and flesh out the relevant game functions (v2.0)
+
+v1.1: Cleared artifiacts
+
+- Artifacts from the v0.1 release have been removed
+- gamefiletemplate.py improved
+
+v2.0: Polished release
+
+- man() function added and fully implemented
+
+v2.1: Naval battle release
+
+New features in v2.1:
+- Naval battle functions added: heading(), torpedo(), sortie(), depthcharge()
+- Increased portability
+- Man pages for every command and function within the game, held in manpages.py
+- man() function added
+- Internal shell can parse commands
+- Game loop improved
+- getCommand() function reduced in importance
+- details(), turn(), quitGame(), and helpText() removed from game loop and separated into self-contained functions
+
+Features to be added in next release:
+- Purge getCommand() function entirely, reincorporating it back into game loop (possible, not sure if this is necessary, but it may improve speed of execution) (problem was addressed in a different way, see v2.0.1)
+- Clean up manpages.py (v2.0.5, v2.0.7, and v2.0.8)
+- Simplify command-calling using dictionaries instead of if-elif-else statements (v2.1.4)
+- Collapse defend() and attack() functions into a single function, eliminating the negative-damage bug (v2.0.9)
+- Simplify man() function (v2.0.5)
+- Use dictionaries instead of lists to ascribe attributes to units and unit types (v2.1.4, v2.1.5, still being worked on)
+
+v2.3 - Naval battles simplified
+
+New features in this release:
+- Game loop reduced for better speed, functionality moved to getCommand() function.
+- attack() and defend() commands combined into a single function.
+- Negative damage bug fixed.
+- Turn now implies which team is active, and that team is passed to various functions, eliminating the need for the owner prompt in attack(), fire(), sortie(), torpedo(), etc.
+- Man pages are now stored in text files in a separate directory.
+- Changelog file for every release and commit, detailing changes.
+- Lists collapsed to dictionaries for commands which require attributes like health, movement, and attack damage. These dictionaries are then looked up by various commands, improving reliability and portability between various gamefiles.
+- Gamefiles are much shorter, reduced from ~150 lines of code to ~30.
+
+Features to be added in a later release:
+- Support for air warfare, completing the land-sea-air trifecta, including takeoff(), land(), pulse(), airlift(), survey(), drop(), bomb().
+- Transportation of units, including disembark() and load().
+- Ability to convert artillery or cavalry units into infantry ones.
+- Unit-by-unit damage tracking, instead of team-wide.
+- Eliminate need to call unit types. This can be done by adding dictionaries full of individual unit names as keys, where the values are the unit type. When a function is called, the unit type is looked up in the dictionary.
+- Eliminate use of the globals() Python function with dictionaries full of functions. Call functions based on lookups of this dictionary.
+- Rewrite entire codebase to be faster and more portable. Separate functions into individual files instead of all being lumped into kriegsspiel.py.
+- Package kriegsspiel files into binaries, to be offered with the releases.
+- Choose which gamefile is imported by hand, instead of setting it in the source code.
+
+v2.4 - Final naval battles release
+
+New features in this release:
+- Ability to convert units from one type to another
+- Unit-by-unit damage tracking
+- Damage can be assigned to multiple units much more efficiently
+- Unit types no longer need to be given to the shell directly
+- globals calls are now largely deprecated by the use of internal meta-functions, speeding up code execution considerably
+- Codebase rewritten
+- Fire function now allows multi-unit damage distribution
+
+Features to be added in a later release:
+- takeoff(), land(), pulse(), airlift(), survey(), drop(), bomb(), pulse(), disembark(), and load() functions for air combat
+- Integration of land, sea, air, and space units in a single gamespace
+- Fourth Edition of the Kriegsspiel Guide
+
+v2.5 - Land-Sea-Air unification release
+
+New features in this release:
+- Air combat and air combat phase added, including the takeoff, land, pulse, airlift, survey, bomb, kamikaze, and pulse commands
+- Ability to manage the size of units via merge and split commands
+- Shell reorganized
+- Full Fourth Edition of the Kriegsspiel Guide
+- Ability to commandeer ships
+- New theater-agnostic missile command, compare to fire and attack
+- Universal unit type tables added to the umpire.py file, gamefiles now much shorter
+- More meta-functions, incl. use() and freeze(), to make code execution more efficient and readable
+- loadGame() function added to the gamefile
+
+Features to be added in a later release:
+- Ability to enter multiple commands in a manner more like a proper shell
+- Simplification of the shell
+- Ability to save and return to a game, by writing data to a save file
+- Ability to launch nuclear weapons
+- Ability to reduce damage using fortifications
+- Terrain tracking
+
+v3.0 - Updated shell release
+
+New features in this release:
+- Arguments can be passed to commands
+- Redirect symbol (">") used to specify a target unit
+- In-function prompts no longer look like the shell
+- Shell can parse commands via lists, rather than having to input units individually
+- Terrain can reduce travel and damage
+- Useful fortifications
+- General terrain tracking
+
+Features to be added in a later release:
+- Nuclear weapons
+- Save and return to in-progress games
+
+v3.1 - Nuclear weapons release
+
+New features in this release:
+- Nuclear weapons
+
+Features to be added in a later release:
+- Ability to save a game and return to it later
+
+v3.2 - Save and return release
+
+New features in this release:
+- Save games and return to them later via the save() function
+
+Features to be added in a later release:
+- Multi-military team campaigns
+
+v3.3 - Documentation release
+
+New features in this release:
+- More debugging
+- Better error message reporting
+    - Fully rewritten error() function
+- More code documentation and comments
+    - All functions subdivided into subfunctions
+    - Comments added to core code for ease of reading
+- Fourth Edition Manual
+    - Includes information for creating gamefiles
+    - Updated for all functions
+    - Code guide
+    - Unit-function charts for every command 
+
+(CANCELLED) v3.4 - Terrain and structure release
+
+New features in this release:
+- Full terrain implementation
+- Unique structure identifiers
+- All structures must have a type
+- Structures handled better by build()
+- Terrain buffs and debuffs
+- Preconstruction in gamefiles
+- Disembark and load functions for ships added
+- Airports implemented
+
+(CANCELLED) v3.5 - Save and return release II
+
+New features in this release:
+- log() function now automatically outputs gamefiles, instead of plain text
+- Easier to quit and return to a game
+
+(CANCELLED) v3.6 - Eschaton release
+
+New features in this release:
+- Eschaton nuclear warheads version added
+
+(UPCOMING) v5.0 - Adherence to Eschaton V release
+
+New features in this release:
+- Entirely rewritten codebase
